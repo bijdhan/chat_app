@@ -11,9 +11,89 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: "Hangout",
       debugShowCheckedModeBanner: false,
       theme: ThemeData(primarySwatch: Colors.blue),
-      home: const LoginScreen(),
+      home: const WelcomeScreen(),
+    );
+  }
+}
+
+// ================= WELCOME SCREEN =================
+class WelcomeScreen extends StatelessWidget {
+  const WelcomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F6FA),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(25),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+
+              // LOGO
+              Image.asset(
+                "assets/logo.png",
+                height: 150,
+              ),
+
+              const SizedBox(height: 30),
+
+              // TITLE
+              const Text(
+                "Welcome to Hangout",
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 15),
+
+              // SUBTITLE
+              const Text(
+                "Connect and hangout with people around you.",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.grey,
+                ),
+              ),
+
+              const SizedBox(height: 50),
+
+              // BUTTON
+              SizedBox(
+                width: double.infinity,
+                height: 55,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF6C63FF),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const LoginScreen(),
+                      ),
+                    );
+                  },
+                  child: const Text(
+                    "Get Started",
+                    style: TextStyle(fontSize: 18),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -21,6 +101,7 @@ class MyApp extends StatelessWidget {
 // ================= LOGIN =================
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
@@ -45,21 +126,36 @@ class _LoginScreenState extends State<LoginScreen> {
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
+
               const SizedBox(height: 80),
-              const Icon(Icons.chat, size: 80, color: Colors.blue),
+
+              Image.asset(
+                "assets/logo.png",
+                height: 120,
+              ),
+
               const SizedBox(height: 20),
-              const Text("Welcome", style: TextStyle(fontSize: 24)),
+
+              const Text(
+                "Welcome to Hangout",
+                style: TextStyle(fontSize: 24),
+              ),
+
               const SizedBox(height: 20),
+
               TextField(
                 controller: phoneController,
                 keyboardType: TextInputType.phone,
                 decoration: InputDecoration(
                   hintText: "Phone number",
                   border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10)),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
+
               const SizedBox(height: 20),
+
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -78,7 +174,11 @@ class _LoginScreenState extends State<LoginScreen> {
 // ================= OTP =================
 class OTPScreen extends StatelessWidget {
   final String phone;
-  const OTPScreen({super.key, required this.phone});
+
+  const OTPScreen({
+    super.key,
+    required this.phone,
+  });
 
   void showPopup(BuildContext context, String message) {
     showDialog(
@@ -120,25 +220,35 @@ class OTPScreen extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
+
             const SizedBox(height: 80),
+
             Text("OTP sent to $phone"),
+
             const SizedBox(height: 20),
+
             TextField(
               maxLength: 6,
               textAlign: TextAlign.center,
               keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+              ],
               decoration: InputDecoration(
                 hintText: "Enter OTP",
                 border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10)),
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
             ),
+
             const SizedBox(height: 20),
+
             ElevatedButton(
               onPressed: () => verify(context),
               child: const Text("Verify"),
             ),
+
             TextButton(
               onPressed: () => resendOTP(context),
               child: const Text("Resend OTP"),
@@ -187,10 +297,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           TextButton(
             onPressed: () {
               Navigator.pop(context);
+
               if (goNext) {
                 Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (_) => const HomeScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => const HomeScreen(),
+                  ),
                 );
               }
             },
@@ -208,7 +321,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
       return;
     }
 
-    showPopup("Profile Created Successfully", goNext: true);
+    showPopup(
+      "Profile Created Successfully",
+      goNext: true,
+    );
   }
 
   @override
@@ -228,8 +344,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   radius: 50,
                   backgroundColor: Colors.blue.shade100,
                   child: imageSelected == null
-                      ? const Icon(Icons.camera_alt, size: 40)
-                      : const Icon(Icons.check, color: Colors.green),
+                      ? const Icon(
+                          Icons.camera_alt,
+                          size: 40,
+                        )
+                      : const Icon(
+                          Icons.check,
+                          color: Colors.green,
+                        ),
                 ),
               ),
 
@@ -242,7 +364,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   labelText: "Phone Number",
                   prefixIcon: const Icon(Icons.phone),
                   border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10)),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
 
@@ -255,7 +378,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   hintText: "Enter your name",
                   prefixIcon: const Icon(Icons.person),
                   border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10)),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
 
@@ -268,7 +392,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   hintText: "@yourname",
                   prefixIcon: const Icon(Icons.alternate_email),
                   border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10)),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
 
@@ -311,6 +436,7 @@ class SearchScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
+
             Padding(
               padding: const EdgeInsets.all(15),
               child: Container(
@@ -329,11 +455,13 @@ class SearchScreen extends StatelessWidget {
                 ),
               ),
             ),
+
             Expanded(
               child: GridView.builder(
                 padding: const EdgeInsets.all(15),
                 itemCount: users.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate:
+                    const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   mainAxisSpacing: 15,
                   crossAxisSpacing: 15,
@@ -354,6 +482,7 @@ class SearchScreen extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
+
                         CircleAvatar(
                           radius: 35,
                           backgroundColor: const Color(0xFF6C63FF),
@@ -365,14 +494,18 @@ class SearchScreen extends StatelessWidget {
                             ),
                           ),
                         ),
+
                         const SizedBox(height: 12),
+
                         Text(
                           users[index],
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
+
                         const SizedBox(height: 4),
+
                         Text(
                           "@${users[index].toLowerCase()}",
                           style: const TextStyle(color: Colors.grey),
@@ -384,6 +517,76 @@ class SearchScreen extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+// ================= HANGOUT SCREEN =================
+class HangoutScreen extends StatelessWidget {
+  const HangoutScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(15),
+      child: Column(
+        children: [
+
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: () {},
+              icon: const Icon(Icons.add),
+              label: const Text("Create Hangout"),
+            ),
+          ),
+
+          const SizedBox(height: 20),
+
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              "Active Hangouts Near You",
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 15),
+
+          Expanded(
+            child: ListView(
+              children: [
+                hangoutTile("Gaming Squad", "5 Active"),
+                hangoutTile("College Friends", "8 Active"),
+                hangoutTile("Nearby Meetup", "12 Active"),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget hangoutTile(String title, String members) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: ListTile(
+        leading: const CircleAvatar(
+          child: Icon(Icons.groups),
+        ),
+        title: Text(title),
+        subtitle: Text(members),
+        trailing: ElevatedButton(
+          onPressed: () {},
+          child: const Text("Join"),
         ),
       ),
     );
@@ -408,7 +611,6 @@ class _HomeScreenState extends State<HomeScreen> {
     {"name": "Meera", "msg": "Call me"},
   ];
 
-  // 🔥 POPUP
   void showPopup(String message) {
     showDialog(
       context: context,
@@ -434,15 +636,19 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           children: [
 
-            // 🔷 HEADER (UPDATED)
+            // HEADER
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 15,
+                vertical: 10,
+              ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment:
+                    MainAxisAlignment.spaceBetween,
                 children: [
 
                   const Text(
-                    "Chat App",
+                    "Hangout",
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -452,20 +658,21 @@ class _HomeScreenState extends State<HomeScreen> {
                   Row(
                     children: [
 
-                      // 🔍 SEARCH
+                      // SEARCH
                       IconButton(
                         icon: const Icon(Icons.search),
                         onPressed: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => const SearchScreen(),
+                              builder: (_) =>
+                                  const SearchScreen(),
                             ),
                           );
                         },
                       ),
 
-                      // 👤 PROFILE
+                      // PROFILE
                       GestureDetector(
                         onTap: () {
                           showPopup("Open Settings");
@@ -474,7 +681,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             color: const Color(0xFFE4E7FF),
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius:
+                                BorderRadius.circular(12),
                           ),
                           child: const Icon(Icons.person),
                         ),
@@ -485,67 +693,87 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
 
-            // 💬 CHAT / CALL CONTENT
+            // BODY
             Expanded(
               child: selectedIndex == 0
                   ? ListView.builder(
                       itemCount: chats.length,
                       itemBuilder: (context, index) {
                         return Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 15, vertical: 6),
+                          padding:
+                              const EdgeInsets.symmetric(
+                            horizontal: 15,
+                            vertical: 6,
+                          ),
                           child: Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
                               color: Colors.white,
-                              borderRadius: BorderRadius.circular(18),
+                              borderRadius:
+                                  BorderRadius.circular(18),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.grey.shade200,
+                                  color:
+                                      Colors.grey.shade200,
                                   blurRadius: 5,
                                 ),
                               ],
                             ),
                             child: ListTile(
                               leading: CircleAvatar(
-                                backgroundColor: const Color(0xFF6C63FF),
+                                backgroundColor:
+                                    const Color(0xFF6C63FF),
                                 child: Text(
                                   chats[index]["name"]![0],
-                                  style: const TextStyle(color: Colors.white),
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                  ),
                                 ),
                               ),
-                              title: Text(chats[index]["name"]!),
-                              subtitle: Text(chats[index]["msg"]!),
+                              title: Text(
+                                chats[index]["name"]!,
+                              ),
+                              subtitle: Text(
+                                chats[index]["msg"]!,
+                              ),
                               onTap: () {
                                 showPopup(
-                                    "Open chat with ${chats[index]["name"]}");
+                                  "Open chat with ${chats[index]["name"]}",
+                                );
                               },
                             ),
                           ),
                         );
                       },
                     )
-                  : ListView(
-                      children: [
-                        const SizedBox(height: 20),
-                        callTile("Rahul", "Incoming"),
-                        callTile("Anu", "Missed"),
-                        callTile("Arjun", "Outgoing"),
-                      ],
-                    ),
+                  : selectedIndex == 1
+                      ? ListView(
+                          children: [
+                            const SizedBox(height: 20),
+                            callTile(
+                                "Rahul", "Incoming"),
+                            callTile("Anu", "Missed"),
+                            callTile(
+                                "Arjun", "Outgoing"),
+                          ],
+                        )
+                      : const HangoutScreen(),
             ),
           ],
         ),
       ),
 
-      // 🔻 BOTTOM NAV
+      // BOTTOM NAV
       bottomNavigationBar: Container(
         margin: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
-            BoxShadow(color: Colors.grey.shade300, blurRadius: 5),
+            BoxShadow(
+              color: Colors.grey.shade300,
+              blurRadius: 5,
+            ),
           ],
         ),
         child: BottomNavigationBar(
@@ -568,23 +796,31 @@ class _HomeScreenState extends State<HomeScreen> {
               icon: Icon(Icons.call),
               label: "Call",
             ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.groups),
+              label: "Hangout",
+            ),
           ],
         ),
       ),
     );
   }
 
-  // 📞 CALL TILE
   Widget callTile(String name, String type) {
     return ListTile(
       leading: CircleAvatar(
         backgroundColor: const Color(0xFF6C63FF),
-        child: Text(name[0], style: const TextStyle(color: Colors.white)),
+        child: Text(
+          name[0],
+          style: const TextStyle(color: Colors.white),
+        ),
       ),
       title: Text(name),
       subtitle: Text(type),
-      trailing: const Icon(Icons.call, color: Colors.green),
+      trailing: const Icon(
+        Icons.call,
+        color: Colors.green,
+      ),
     );
   }
 }
-//
