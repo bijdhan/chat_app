@@ -1,11 +1,11 @@
 {
-    "name": "chat_app",
-    "short_name": "chat_app",
+    "name": "Hangout",
+    "short_name": "Hangout",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#fffcf4",
+    "theme_color": "#fffcf4",
+    "description": "Meet friends for live chat and games.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

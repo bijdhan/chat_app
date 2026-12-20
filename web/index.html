@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
   <!--
     If you are serving your web app in a path other than the root, change the
     href value below to reflect the base path you are serving from.
@@ -17,22 +19,34 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <meta name="theme-color" content="#342650">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {margin:0;background:#fffcf4;font-family:system-ui,sans-serif;color:#211c30}
+    #splash {display:grid;place-content:center;justify-items:center;min-height:100dvh}
+    #splash img {border-radius:24px}
+    #splash progress {accent-color:#342650;width:140px}
+  </style>
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Meet friends for live chat and games.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="chat_app">
+  <meta name="apple-mobile-web-app-title" content="Hangout">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>chat_app</title>
+  <title>Hangout</title>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <main id="splash"><img src="assets/assets/logo.png" width="88" height="88" alt="">
+    <h1>Hangout</h1><progress aria-label="Loading Hangout"></progress>
+  </main>
+  <script>window.addEventListener('flutter-first-frame',()=>document.getElementById('splash')?.remove());</script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

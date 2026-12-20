@@ -1,0 +1,21 @@
+HANGOUT  |  Mobile browser and web test build
+
+Extract the entire ZIP first. Windows needs Node.js 24 or later. The development laptop has Node installed. No Flutter install is needed to run this package.
+
+1. Start-Hangout.cmd
+Double-click for a local test without a cloud connection. Keep the console open. The app opens in your default browser. If it does not, copy the printed address. Do not open index.html directly.
+
+2. Test-on-Phone.cmd
+Use this instead of option 1 to test the same room on your laptop and phone over a trusted private Wi-Fi network. It serves the app and local chat service on a private network address. Open the printed address on the phone. If your network isolates devices or Windows blocks connections, use option 1 with two separate browser profiles. Do not use on public Wi-Fi or expose this server to the internet.
+
+3. Test-Supabase.cmd and Test-Supabase-Phone.cmd
+These options use the existing Hangout Supabase project and require internet. The phone option also needs the same trusted Wi-Fi. Supabase rooms and local rooms are separate. Both players should use the same mode. The compiled cloud client includes its public Supabase client key. Keep this build within your test group.
+
+CHAT
+Open Chats from the header (the speech bubble on phones). Start a chat and invite someone with the code. Chats opens without a board. Choose an activity to play later. Room shortcuts last only for this session. Practice chats are offline demos.
+
+FIRST TEST
+Use two different names in separate browser profiles or one normal and one private window. Choose Start a room, pick a display name, create a room and copy the code. In the second window select Join with code, choose a different name, enter the code and tap Join room. Test a message in each direction. Take a seat in both windows for tic-tac-toe. Use the controller menu to try This or That and Word Chain. For Word Chain, take turns with ant, tree, egg. Extra guests can watch and chat. Pick a game opens a room with your preferred activity. Practice chats are local to each browser.
+
+STOP
+Press Ctrl+C in the console to stop the test server. Browser profiles and practice chats stay in browser storage. Local room chat persists in server/test.sqlite. Cloud room chat persists in Supabase. Only share the original ZIP, never a used test folder. This is a guest test build with no verified identities. Use fictional data only. Anyone with a room code can view recent messages.

@@ -1,4 +1,24 @@
 # Miscellaneous
+.vs/
+.env
+.env.*
+*.local.json
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.p12
+*.pfx
+*.key
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist
+supabase/.temp/
+supabase/.branches/
+*.apk
+*.aab
 *.class
 *.log
 *.pyc

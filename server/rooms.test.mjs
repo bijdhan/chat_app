@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {rooms} from './rooms.mjs';
+import {once} from 'node:events';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+
+test('three friends, a spectator, chat and a rematch',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'hangout-'));
+  const file=join(dir,'test.sqlite');
+  let s=rooms(file).listen(0,'127.0.0.1');
+  await once(s,'listening');
+  t.after(async()=>{s.close();await once(s,'close');rmSync(dir,{recursive:true})});
+  const call=async(action,user={},extra={})=>(await fetch('http://127.0.0.1:'+s.address().port+'/room',{
+    method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({action,code:user.code,token:user.token,...extra})})).json();
+  const a=await call('create',{}, {title:'Tea',name:'Anu'});
+  const b=await call('join',a,{name:'Ben'});
+  const c=await call('join',a,{name:'Cam'});
+  assert.equal(c.people.length,3);
+  const play=(user,word,revision)=>call('word',user,{word,revision});
+  assert.equal((await play(a,'ant',0)).chain.length,1);
+  assert.ok((await play(a,'top',1)).error);
+  assert.ok((await play(b,'top',0)).error);
+  assert.ok((await play(c,'ape',1)).error);
+  assert.equal((await play(c,'tea',1)).chain[1].name,'Cam');
+  assert.ok((await play(b,'ANT',2)).error);
+  assert.ok((await call('restart_chain',a,{revision:2})).error);
+  assert.equal((await call('sync',b)).chain.length,2);
+  assert.ok((await call('join',a,{name:' anu '})).error);
+  assert.ok((await call('sync',{code:a.code})).error);
+  await call('sit',a);await call('sit',b);
+  assert.ok((await call('sit',c)).error);
+  assert.deepEqual((await call('vote',c,{round:0,index:1})).counts,[0,1]);
+  assert.deepEqual((await call('vote',c,{round:0,index:0})).counts,[1,0]);
+  assert.ok((await call('next',c,{round:0})).error);
+  await call('vote',a,{round:0,index:1});
+  assert.deepEqual((await call('sync',b)).counts,[1,1]);
+  assert.equal((await call('next',c,{round:0})).round,1);
+  assert.ok((await call('vote',b,{round:0,index:1})).error);
+  assert.ok((await call('move',b,{index:1})).error);
+  assert.ok((await call('move',c,{index:1})).error);
+  await call('say',c,{body:'Go!'});
+  assert.equal((await call('sync',b)).messages[0].body,'Go!');
+  for(const [who,index] of [[a,0],[b,3],[a,1],[b,4],[a,2]]) await call('move',who,{index});
+  assert.equal((await call('sync',c)).result,'X');
+  assert.ok((await call('again',c)).error);
+  assert.deepEqual((await call('again',a)).seats,['Ben','Anu']);
+  await call('leave',b);
+  assert.deepEqual((await call('sit',c)).seats,['Cam','Anu']);
+  s.close();await once(s,'close');
+  s=rooms(file).listen(0,'127.0.0.1');await once(s,'listening');
+  const restored=await call('join',a,{name:'Anu'});
+  assert.equal(restored.messages[0].body,'Go!');
+  assert.deepEqual(restored.seats,[null,null]);
+});
